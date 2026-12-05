@@ -1,0 +1,222 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x28 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30c0
+entry 0x403c88b8
+=== MT417 Sistema integrado (P11 y P12, etapa 2: con MP3) ===
+Motivo del arranque: 1 (1 = encendido, 3 = reinicio por software, 4 = panico, 5 a 8 = watchdog)
+SD OK. Tipo 3, 30436 MB
+Comandos (termina con Enter):
+  m          monitorear (microfono a altavoz)      x   detener lo que este en marcha
+  ra [s]     grabar IMA ADPCM, s segundos (10 por defecto, 0 = hasta x)
+  rw [s]     grabar WAV PCM16, igual
+  l          listar archivos .wav de la microSD     p [n]  reproducir el n de la lista, WAV o MP3 (o el ultimo grabado)
+  ram        grabar 5 s en RAM, aplicar ecualizador y reproducir
+  e          ecualizador on/off      f  filtro: ninguno, pasa-altos 100 Hz, pasa-bajos 4 kHz, pasa-banda 300 a 3400 Hz
+  h          pasa-altos de entrada (100 Hz) on/off
+  1+ 1- 2+ 2- 3+ 3-   graves (200 Hz), medios (1 kHz), agudos (4 kHz) en pasos de 3 dB, de -12 a +12
+  v+ v-      volumen (0.1 a 1.0)     gr n   ganancia de grabacion (1 a 8)     0  reinicia ecualizador
+  lat        latencia altavoz a microfono     lat2   latencia del lazo completo microfono a altavoz     auto n   resistencia de n minutos
+  s          estado, cargas, memoria y contadores   z  reinicia contadores
+  1: /grabacion.wav (80956 bytes)
+  2: /a001.wav (178492 bytes)
+  3: /g002.wav (320044 bytes)
+  4: /prueba_320k.mp3 (4808386 bytes)
+  5: /prueba_128k.mp3 (1926975 bytes)
+  6: /Sealed320.mp3 (8526367 bytes)
+  7: /Sealed.mp3 (3448980 bytes)
+Contadores en cero.
+Comando desconocido. ? para ayuda.
+  1: /grabacion.wav (80956 bytes)
+  2: /a001.wav (178492 bytes)
+  3: /g002.wav (320044 bytes)
+  4: /prueba_320k.mp3 (4808386 bytes)
+  5: /prueba_128k.mp3 (1926975 bytes)
+  6: /Sealed320.mp3 (8526367 bytes)
+  7: /Sealed.mp3 (3448980 bytes)
+Contadores en cero.
+Reproduciendo MP3 /Sealed320.mp3: 8526367 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Reconfigurando I2S1: 16000 Hz a 44100 Hz (fundido de 10 ms, filtros reiniciados).
+  ... 1156 tramas, max 4.31 ms, subdesbordamientos 0
+  ... 2304 tramas, max 4.31 ms, subdesbordamientos 0
+  ... 3453 tramas, max 4.32 ms, subdesbordamientos 0
+  ... 4601 tramas, max 4.32 ms, subdesbordamientos 0
+  ... 5750 tramas, max 4.32 ms, subdesbordamientos 0
+  ... 6898 tramas, max 4.32 ms, subdesbordamientos 0
+  ... 8047 tramas, max 4.32 ms, subdesbordamientos 0
+--- MP3 /Sealed320.mp3 ---
+8160 tramas, 44100 Hz, 2 canal(es), 213.2 s de audio | bitrate leido por Helix (medio) 320 kbit/s | bitrate real del archivo 320 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.09 ms, prom 3.98 ms, max 4.32 ms (16.5 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 15.2 % del tiempo real (promedio 3.98 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31944 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+--- estado (251.1 s desde el ultimo reinicio de contadores) ---
+modo: reposo | fs salida 44100 Hz | EQ on (+0, +0, +0 dB) | filtro 0 | pasa-altos entrada on | vol 0.5 | ganancia grabacion 4
+carga (tiempo de calculo / tiempo real): nucleo 0 = rx 0.49 % + io 12.92 % = 13.41 % | nucleo 1 = dsp 3.18 % + ui 0.11 % = 3.29 %
+dsp por bloque de 128 muestras (presupuesto 2.90 ms): min 98 us, prom 108 us, max 207 us (7.13 % del presupuesto en el peor caso)
+desbordamientos de la cola de entrada: 0 | subdesbordamientos monitor: 0, reproduccion: 0 | errores de SD: 0 | realimentaciones: 0 | maxima escritura SD 5.29 ms
+memoria: heap interno libre 244176 bytes (minimo historico 207960) | PSRAM libre 0 bytes | pila libre minima: rx 3192, io 9836, dsp 3208 bytes
+--- MP3 /Sealed320.mp3 ---
+8160 tramas, 44100 Hz, 2 canal(es), 213.2 s de audio | bitrate leido por Helix (medio) 320 kbit/s | bitrate real del archivo 320 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.09 ms, prom 3.98 ms, max 4.32 ms (16.5 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 15.2 % del tiempo real (promedio 3.98 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31944 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+latencia de diseno en monitorear (a 16000 Hz): DMA de entrada 4.0 a 16.0 ms + bloque de entrada 8.0 ms + calculo 108 us + DMA de salida 4.0 a 16.0 ms
+Contadores en cero.
+Reproduciendo MP3 /Sealed.mp3: 3448980 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Reconfigurando I2S1: 44100 Hz a 24000 Hz (fundido de 10 ms, filtros reiniciados).
+--- MP3 /Sealed.mp3 ---
+21 tramas, 24000 Hz, 1 canal(es), 0.5 s de audio | bitrate leido por Helix (medio) 106 kbit/s | bitrate real del archivo 54746 kbit/s
+decodificacion por trama (presupuesto 24.00 ms): min 1.16 ms, prom 2.04 ms, max 2.47 ms (10.3 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 1.1 % del tiempo real (promedio 2.04 ms por trama de 24.00 ms)
+subdesbordamientos de la cola de salida durante el archivo: 60 | cola minima observada 0 bytes (0 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 10.7 ms a 24000 Hz
+Reproduciendo MP3 /Sealed.mp3: 3448980 bytes de audio (etiquetas omitidas). Escribe x para parar.
+--- MP3 /Sealed.mp3 ---
+21 tramas, 24000 Hz, 1 canal(es), 0.5 s de audio | bitrate leido por Helix (medio) 106 kbit/s | bitrate real del archivo 54746 kbit/s
+decodificacion por trama (presupuesto 24.00 ms): min 1.25 ms, prom 2.04 ms, max 2.46 ms (10.3 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 1.1 % del tiempo real (promedio 2.04 ms por trama de 24.00 ms)
+subdesbordamientos de la cola de salida durante el archivo: 60 | cola minima observada 0 bytes (0 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 10.7 ms a 24000 Hz
+Reproduciendo MP3 /Sealed.mp3: 3448980 bytes de audio (etiquetas omitidas). Escribe x para parar.
+--- MP3 /Sealed.mp3 ---
+21 tramas, 24000 Hz, 1 canal(es), 0.5 s de audio | bitrate leido por Helix (medio) 106 kbit/s | bitrate real del archivo 54746 kbit/s
+decodificacion por trama (presupuesto 24.00 ms): min 1.22 ms, prom 2.05 ms, max 2.54 ms (10.6 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 1.1 % del tiempo real (promedio 2.05 ms por trama de 24.00 ms)
+subdesbordamientos de la cola de salida durante el archivo: 60 | cola minima observada 0 bytes (0 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 10.7 ms a 24000 Hz
+--- estado (58.4 s desde el ultimo reinicio de contadores) ---
+modo: reposo | fs salida 24000 Hz | EQ on (+0, +0, +0 dB) | filtro 0 | pasa-altos entrada on | vol 0.5 | ganancia grabacion 4
+carga (tiempo de calculo / tiempo real): nucleo 0 = rx 0.46 % + io 0.22 % = 0.68 % | nucleo 1 = dsp 0.11 % + ui 0.42 % = 0.53 %
+dsp por bloque de 128 muestras (presupuesto 5.33 ms): min 109 us, prom 133 us, max 196 us (3.67 % del presupuesto en el peor caso)
+desbordamientos de la cola de entrada: 0 | subdesbordamientos monitor: 0, reproduccion: 180 | errores de SD: 0 | realimentaciones: 0 | maxima escritura SD 4.94 ms
+memoria: heap interno libre 244176 bytes (minimo historico 207604) | PSRAM libre 0 bytes | pila libre minima: rx 3192, io 9836, dsp 3208 bytes
+--- MP3 /Sealed.mp3 ---
+21 tramas, 24000 Hz, 1 canal(es), 0.5 s de audio | bitrate leido por Helix (medio) 106 kbit/s | bitrate real del archivo 54746 kbit/s
+decodificacion por trama (presupuesto 24.00 ms): min 1.22 ms, prom 2.05 ms, max 2.54 ms (10.6 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 1.1 % del tiempo real (promedio 2.05 ms por trama de 24.00 ms)
+subdesbordamientos de la cola de salida durante el archivo: 60 | cola minima observada 0 bytes (0 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 10.7 ms a 24000 Hz
+latencia de diseno en monitorear (a 16000 Hz): DMA de entrada 4.0 a 16.0 ms + bloque de entrada 8.0 ms + calculo 133 us + DMA de salida 4.0 a 16.0 ms
+Volumen 0.4
+Volumen 0.5
+Reconfigurando I2S1: 24000 Hz a 16000 Hz (fundido de 10 ms, filtros reiniciados).
+Reproduciendo /g002.wav: PCM16, 16000 Hz, 1 canal(es).
+Reproduciendo MP3 /Sealed320.mp3: 8526367 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Reconfigurando I2S1: 16000 Hz a 44100 Hz (fundido de 10 ms, filtros reiniciados).
+--- MP3 /Sealed320.mp3 ---
+323 tramas, 44100 Hz, 2 canal(es), 8.4 s de audio | bitrate leido por Helix (medio) 320 kbit/s | bitrate real del archivo 320 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.27 ms, prom 3.97 ms, max 4.28 ms (16.4 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 15.5 % del tiempo real (promedio 3.97 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+Detenido.
+Reproduciendo MP3 /Sealed320.mp3: 8526367 bytes de audio (etiquetas omitidas). Escribe x para parar.
+--- MP3 /Sealed320.mp3 ---
+159 tramas, 44100 Hz, 2 canal(es), 4.2 s de audio | bitrate leido por Helix (medio) 320 kbit/s | bitrate real del archivo 321 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.29 ms, prom 3.96 ms, max 4.29 ms (16.4 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 15.7 % del tiempo real (promedio 3.96 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+Reconfigurando I2S1: 44100 Hz a 16000 Hz (fundido de 10 ms, filtros reiniciados).
+Reproduciendo /g002.wav: PCM16, 16000 Hz, 1 canal(es).
+Reproduciendo MP3 /Sealed320.mp3: 8526367 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Reconfigurando I2S1: 16000 Hz a 44100 Hz (fundido de 10 ms, filtros reiniciados).
+--- MP3 /Sealed320.mp3 ---
+306 tramas, 44100 Hz, 2 canal(es), 8.0 s de audio | bitrate leido por Helix (medio) 320 kbit/s | bitrate real del archivo 321 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.22 ms, prom 3.96 ms, max 4.25 ms (16.3 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 15.5 % del tiempo real (promedio 3.96 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+Detenido.
+Reconfigurando I2S1: 44100 Hz a 16000 Hz (fundido de 10 ms, filtros reiniciados).
+Reproduciendo /g002.wav: PCM16, 16000 Hz, 1 canal(es).
+Reproduciendo /g002.wav: PCM16, 16000 Hz, 1 canal(es).
+Reproduciendo MP3 /Sealed320.mp3: 8526367 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Reconfigurando I2S1: 16000 Hz a 44100 Hz (fundido de 10 ms, filtros reiniciados).
+--- MP3 /Sealed320.mp3 ---
+799 tramas, 44100 Hz, 2 canal(es), 20.9 s de audio | bitrate leido por Helix (medio) 320 kbit/s | bitrate real del archivo 320 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.25 ms, prom 3.99 ms, max 4.26 ms (16.3 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 15.4 % del tiempo real (promedio 3.99 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+Detenido.
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30c0
+entry 0x403c88b8
+=== MT417 Sistema integrado (P11 y P12, etapa 2: con MP3) ===
+Motivo del arranque: 1 (1 = encendido, 3 = reinicio por software, 4 = panico, 5 a 8 = watchdog)
+SD OK. Tipo 3, 30436 MB
+Comandos (termina con Enter):
+  m          monitorear (microfono a altavoz)      x   detener lo que este en marcha
+  ra [s]     grabar IMA ADPCM, s segundos (10 por defecto, 0 = hasta x)
+  rw [s]     grabar WAV PCM16, igual
+  l          listar archivos .wav de la microSD     p [n]  reproducir el n de la lista, WAV o MP3 (o el ultimo grabado)
+  ram        grabar 5 s en RAM, aplicar ecualizador y reproducir
+  e          ecualizador on/off      f  filtro: ninguno, pasa-altos 100 Hz, pasa-bajos 4 kHz, pasa-banda 300 a 3400 Hz
+  h          pasa-altos de entrada (100 Hz) on/off
+  1+ 1- 2+ 2- 3+ 3-   graves (200 Hz), medios (1 kHz), agudos (4 kHz) en pasos de 3 dB, de -12 a +12
+  v+ v-      volumen (0.1 a 1.0)     gr n   ganancia de grabacion (1 a 8)     0  reinicia ecualizador
+  lat        latencia altavoz a microfono     lat2   latencia del lazo completo microfono a altavoz     auto n   resistencia de n minutos
+  s          estado, cargas, memoria y contadores   z  reinicia contadores
+  1: /grabacion.wav (80956 bytes)
+  2: /a001.wav (178492 bytes)
+  3: /g002.wav (320044 bytes)
+  4: /prueba_320k.mp3 (4808386 bytes)
+  5: /prueba_128k.mp3 (1926975 bytes)
+  6: /Sealed320.mp3 (8526367 bytes)
+  7: /Sealed128.mp3 (3416786 bytes)
+Contadores en cero.
+Reproduciendo MP3 /Sealed128.mp3: 3410964 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Reconfigurando I2S1: 16000 Hz a 44100 Hz (fundido de 10 ms, filtros reiniciados).
+  ... 1157 tramas, max 4.07 ms, subdesbordamientos 0
+  ... 2304 tramas, max 4.13 ms, subdesbordamientos 0
+  ... 3453 tramas, max 4.13 ms, subdesbordamientos 0
+  ... 4602 tramas, max 4.13 ms, subdesbordamientos 0
+  ... 5751 tramas, max 4.13 ms, subdesbordamientos 0
+  ... 6900 tramas, max 4.13 ms, subdesbordamientos 0
+  ... 8049 tramas, max 4.22 ms, subdesbordamientos 0
+--- MP3 /Sealed128.mp3 ---
+8160 tramas, 44100 Hz, 2 canal(es), 213.2 s de audio | bitrate leido por Helix (medio) 128 kbit/s | bitrate real del archivo 128 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 2.99 ms, prom 3.75 ms, max 4.22 ms (16.1 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 14.4 % del tiempo real (promedio 3.75 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31944 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+--- estado (267.9 s desde el ultimo reinicio de contadores) ---
+modo: reposo | fs salida 44100 Hz | EQ on (+0, +0, +0 dB) | filtro 0 | pasa-altos entrada on | vol 0.5 | ganancia grabacion 4
+carga (tiempo de calculo / tiempo real): nucleo 0 = rx 0.49 % + io 11.42 % = 11.91 % | nucleo 1 = dsp 2.92 % + ui 0.12 % = 3.04 %
+dsp por bloque de 128 muestras (presupuesto 2.90 ms): min 98 us, prom 106 us, max 204 us (7.03 % del presupuesto en el peor caso)
+desbordamientos de la cola de entrada: 0 | subdesbordamientos monitor: 0, reproduccion: 0 | errores de SD: 0 | realimentaciones: 0 | maxima escritura SD 3.85 ms
+memoria: heap interno libre 244176 bytes (minimo historico 207960) | PSRAM libre 0 bytes | pila libre minima: rx 3192, io 9868, dsp 3208 bytes
+--- MP3 /Sealed128.mp3 ---
+8160 tramas, 44100 Hz, 2 canal(es), 213.2 s de audio | bitrate leido por Helix (medio) 128 kbit/s | bitrate real del archivo 128 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 2.99 ms, prom 3.75 ms, max 4.22 ms (16.1 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 14.4 % del tiempo real (promedio 3.75 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31944 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+latencia de diseno en monitorear (a 16000 Hz): DMA de entrada 4.0 a 16.0 ms + bloque de entrada 8.0 ms + calculo 106 us + DMA de salida 4.0 a 16.0 ms
+Reconfigurando I2S1: 44100 Hz a 16000 Hz (fundido de 10 ms, filtros reiniciados).
+Reproduciendo /g002.wav: PCM16, 16000 Hz, 1 canal(es).

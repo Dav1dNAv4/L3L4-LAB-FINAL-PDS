@@ -1,0 +1,19 @@
+MT417_INMP441_Pruebas  (David Nava, 20211012C)
+
+COMO USAR
+1. En el Arduino IDE: Archivo > Abrir > entra a UNA carpeta Pn_... y abre el .ino que tiene el mismo nombre. Cada carpeta ya esta lista.
+2. Placa: ESP32-S3 SuperMini = "ESP32S3 Dev Module" con USB CDC On Boot en Enabled. ESP32 clasico = "ESP32 Dev Module".
+   Si usas el clasico cambia a 0 la linea  #define PLACA_S3_SUPERMINI 1  (esta en cada sketch).
+3. Monitor serie a 115200 (P2 a 921600).
+4. Si prefieres copiar y pegar: usa los .txt de la carpeta TEXTO_para_copiar_y_pegar (mismo codigo).
+
+ORDEN RECOMENDADO
+P0 placa -> P1 microfono -> P2 volcado a MATLAB -> P5 niveles por frecuencia -> P3 tono al altavoz -> P4 lazo con EQ
+P6, P7, P8 no necesitan cables (miden ciclos y calidad). P9 prueba la SD. P10 es el flujo final: grabar en WAV ADPCM y reproducir.
+
+MATLAB: carpeta MATLAB_analisis, funcion leer_serial_inmp441('COM5').
+
+VERIFICADO EN MI SANDBOX [S]: compilacion de sintaxis con stubs y ejecucion de P6, P7, P8 y P10 en PC. NO probado en ESP32 real.
+Los ciclos por muestra del sandbox NO valen: mide los tuyos en la placa.
+Pines del S3 SuperMini y del ESP32 clasico: bloque CONFIGURACION DE PLACA Y PINES al inicio de cada sketch. Confirma que los GPIO elegidos
+existen y estan libres en tu placa concreta (la numeracion de la SuperMini varia entre fabricantes).

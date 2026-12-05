@@ -1,0 +1,96 @@
+{
+ "voz16k": {
+  "fs": 16000,
+  "n": 128000,
+  "bloques": 254,
+  "bytes": 65024,
+  "ratio_pcm": 3.937007874015748,
+  "py_eq_c_bytes": true,
+  "py_eq_c_pcm": true,
+  "nuestro_eq_ffmpeg_dec": true,
+  "ffmpeg_enc_bytes_iguales": false,
+  "ffmpeg_enc_dec_nuestro_snr": 25.90656888576759,
+  "snr_db": 25.883093348317857,
+  "segsnr_db": 26.037940001843992,
+  "rho1": 0.9292391464548962,
+  "Gp_a1_db": 8.491769414367603,
+  "Gp_opt_db": 8.648208714328678
+ },
+ "musica44k": {
+  "fs": 44100,
+  "n": 352800,
+  "bloques": 699,
+  "bytes": 178944,
+  "ratio_pcm": 3.9431330472103006,
+  "py_eq_c_bytes": true,
+  "py_eq_c_pcm": true,
+  "nuestro_eq_ffmpeg_dec": true,
+  "ffmpeg_enc_bytes_iguales": false,
+  "ffmpeg_enc_dec_nuestro_snr": 38.827370869022275,
+  "snr_db": 38.824363770242265,
+  "segsnr_db": 36.83642418533304,
+  "rho1": 0.9964161791544658,
+  "Gp_a1_db": 21.446237130949868,
+  "Gp_opt_db": 21.4540262798512
+ },
+ "voz44k": {
+  "fs": 44100,
+  "n": 352800,
+  "bloques": 699,
+  "bytes": 178944,
+  "ratio_pcm": 3.9431330472103006,
+  "py_eq_c_bytes": true,
+  "py_eq_c_pcm": true,
+  "nuestro_eq_ffmpeg_dec": true,
+  "ffmpeg_enc_bytes_iguales": false,
+  "ffmpeg_enc_dec_nuestro_snr": 34.22036110870688,
+  "snr_db": 34.26161344898861,
+  "segsnr_db": 33.7691265610003,
+  "rho1": 0.9863000718081008,
+  "Gp_a1_db": 15.622517135258633,
+  "Gp_opt_db": 15.652368508883852
+ },
+ "razon_exacta": {
+  "muestras_por_bloque": 505,
+  "bytes": 256,
+  "ratio": 3.9453125,
+  "bits_por_muestra": 4.0554455445544555
+ },
+ "ar1": [
+  {
+   "rho": 0.2,
+   "Gp_a1_teo_db": -2.041199826559248,
+   "Gp_a1_med_db": -2.035643326927109,
+   "Gp_opt_teo_db": 0.17728766960431602,
+   "Gp_opt_med_db": 0.17912828409034792
+  },
+  {
+   "rho": 0.5,
+   "Gp_a1_teo_db": -0.0,
+   "Gp_a1_med_db": 0.000966816015432111,
+   "Gp_opt_teo_db": 1.2493873660829995,
+   "Gp_opt_med_db": 1.250026609594265
+  },
+  {
+   "rho": 0.7,
+   "Gp_a1_teo_db": 2.218487496163563,
+   "Gp_a1_med_db": 2.214209742932222,
+   "Gp_opt_teo_db": 2.9242982390206365,
+   "Gp_opt_med_db": 2.9207710039066375
+  },
+  {
+   "rho": 0.9,
+   "Gp_a1_teo_db": 6.989700043360188,
+   "Gp_a1_med_db": 7.007772995558959,
+   "Gp_opt_teo_db": 7.212463990471711,
+   "Gp_opt_med_db": 7.2295753630743125
+  },
+  {
+   "rho": 0.99,
+   "Gp_a1_teo_db": 16.989700043360184,
+   "Gp_a1_med_db": 17.025610726755577,
+   "Gp_opt_teo_db": 17.01146923590293,
+   "Gp_opt_med_db": 17.047189384929048
+  }
+ ]
+}

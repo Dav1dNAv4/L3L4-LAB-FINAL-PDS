@@ -1,0 +1,635 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2a (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30c0
+entry 0x403c88b8
+=== MT417 Sistema integrado (P11 y P12, etapa 2: con MP3) ===
+Motivo del arranque: 1 (1 = encendido, 3 = reinicio por software, 4 = panico, 5 a 8 = watchdog)
+SD OK. Tipo 3, 30436 MB
+Comandos (termina con Enter):
+  m          monitorear (microfono a altavoz)      x   detener lo que este en marcha
+  ra [s]     grabar IMA ADPCM, s segundos (10 por defecto, 0 = hasta x)
+  rw [s]     grabar WAV PCM16, igual
+  l          listar archivos .wav de la microSD     p [n]  reproducir el n de la lista, WAV o MP3 (o el ultimo grabado)
+  ram        grabar 5 s en RAM, aplicar ecualizador y reproducir
+  e          ecualizador on/off      f  filtro: ninguno, pasa-altos 100 Hz, pasa-bajos 4 kHz, pasa-banda 300 a 3400 Hz
+  h          pasa-altos de entrada (100 Hz) on/off
+  1+ 1- 2+ 2- 3+ 3-   graves (200 Hz), medios (1 kHz), agudos (4 kHz) en pasos de 3 dB, de -12 a +12
+  v+ v-      volumen (0.1 a 1.0)     gr n   ganancia de grabacion (1 a 8)     0  reinicia ecualizador
+  lat        mide latencia altavoz a microfono     auto n   prueba de resistencia de n minutos
+  s          estado, cargas, memoria y contadores   z  reinicia contadores
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2a (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30c0
+entry 0x403c88b8
+=== MT417 Sistema integrado (P11 y P12, etapa 2: con MP3) ===
+Motivo del arranque: 1 (1 = encendido, 3 = reinicio por software, 4 = panico, 5 a 8 = watchdog)
+SD OK. Tipo 3, 30436 MB
+Comandos (termina con Enter):
+  m          monitorear (microfono a altavoz)      x   detener lo que este en marcha
+  ra [s]     grabar IMA ADPCM, s segundos (10 por defecto, 0 = hasta x)
+  rw [s]     grabar WAV PCM16, igual
+  l          listar archivos .wav de la microSD     p [n]  reproducir el n de la lista, WAV o MP3 (o el ultimo grabado)
+  ram        grabar 5 s en RAM, aplicar ecualizador y reproducir
+  e          ecualizador on/off      f  filtro: ninguno, pasa-altos 100 Hz, pasa-bajos 4 kHz, pasa-banda 300 a 3400 Hz
+  h          pasa-altos de entrada (100 Hz) on/off
+  1+ 1- 2+ 2- 3+ 3-   graves (200 Hz), medios (1 kHz), agudos (4 kHz) en pasos de 3 dB, de -12 a +12
+  v+ v-      volumen (0.1 a 1.0)     gr n   ganancia de grabacion (1 a 8)     0  reinicia ecualizador
+  lat        mide latencia altavoz a microfono     auto n   prueba de resistencia de n minutos
+  s          estado, cargas, memoria y contadores   z  reinicia contadores
+  1: /grabacion.wav (80956 bytes)
+  2: /a001.wav (178492 bytes)
+  3: /g002.wav (320044 bytes)
+  4: /prueba_320k.mp3 (4808386 bytes)
+  5: /prueba_128k.mp3 (1926975 bytes)
+Reproduciendo MP3 /prueba_320k.mp3: 4802350 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Reconfigurando I2S1: 16000 Hz a 44100 Hz (fundido de 10 ms, filtros reiniciados).
+--- MP3 /prueba_320k.mp3 ---
+724 tramas, 44100 Hz, 2 canal(es), 18.9 s de audio | bitrate leido por Helix (medio) 320 kbit/s | bitrate real del archivo 320 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.38 ms, prom 4.13 ms, max 4.51 ms (17.3 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 16.0 % del tiempo real (promedio 4.13 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+Reproduciendo MP3 /prueba_128k.mp3: 1920939 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Comando desconocido. ? para ayuda.
+Volumen 0.4
+Volumen 0.3
+Volumen 0.2
+Volumen 0.1
+--- MP3 /prueba_128k.mp3 ---
+1087 tramas, 44100 Hz, 2 canal(es), 28.4 s de audio | bitrate leido por Helix (medio) 128 kbit/s | bitrate real del archivo 128 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.40 ms, prom 3.79 ms, max 4.10 ms (15.7 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 14.6 % del tiempo real (promedio 3.79 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+Reproduciendo MP3 /prueba_320k.mp3: 4802350 bytes de audio (etiquetas omitidas). Escribe x para parar.
+--- MP3 /prueba_320k.mp3 ---
+237 tramas, 44100 Hz, 2 canal(es), 6.2 s de audio | bitrate leido por Helix (medio) 320 kbit/s | bitrate real del archivo 320 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.33 ms, prom 4.13 ms, max 4.32 ms (16.5 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 16.2 % del tiempo real (promedio 4.13 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+Reproduciendo MP3 /prueba_128k.mp3: 1920939 bytes de audio (etiquetas omitidas). Escribe x para parar.
+Ecualizador off
+Ecualizador on
+  ... 1157 tramas, max 4.12 ms, subdesbordamientos 0
+--- MP3 /prueba_128k.mp3 ---
+1227 tramas, 44100 Hz, 2 canal(es), 32.1 s de audio | bitrate leido por Helix (medio) 128 kbit/s | bitrate real del archivo 128 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.33 ms, prom 3.79 ms, max 4.12 ms (15.8 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 14.6 % del tiempo real (promedio 3.79 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+Detenido.
+--- estado (143.5 s desde el ultimo reinicio de contadores) ---
+modo: reposo | fs salida 44100 Hz | EQ on (+0, +0, +0 dB) | filtro 0 | pasa-altos entrada on | vol 0.1 | ganancia grabacion 4
+carga (tiempo de calculo / tiempo real): nucleo 0 = rx 0.49 % + io 8.89 % = 9.37 % | nucleo 1 = dsp 2.13 % + ui 0.59 % = 2.72 %
+dsp por bloque de 128 muestras (presupuesto 2.90 ms): min 34 us, prom 104 us, max 228 us (7.86 % del presupuesto en el peor caso)
+desbordamientos de la cola de entrada: 0 | subdesbordamientos monitor: 0, reproduccion: 0 | errores de SD: 0 | realimentaciones: 0 | maxima escritura SD 3.64 ms
+memoria: heap interno libre 244208 bytes (minimo historico 207728) | PSRAM libre 0 bytes | pila libre minima: rx 3224, io 9780, dsp 3200 bytes
+--- MP3 /prueba_128k.mp3 ---
+1227 tramas, 44100 Hz, 2 canal(es), 32.1 s de audio | bitrate leido por Helix (medio) 128 kbit/s | bitrate real del archivo 128 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.33 ms, prom 3.79 ms, max 4.12 ms (15.8 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 14.6 % del tiempo real (promedio 3.79 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 1792 bytes (20 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+latencia de diseno en monitorear (a 16000 Hz): DMA de entrada 4.0 a 16.0 ms + bloque de entrada 8.0 ms + calculo 104 us + DMA de salida 4.0 a 16.0 ms
+Latencia altavoz a microfono (pon el microfono a unos 5 cm del altavoz y haz silencio):
+  1: 4.5 ms
+  2: 4.2 ms
+  3: 4.3 ms
+  4: 4.3 ms
+  5: 4.3 ms
+  6: 4.3 ms
+  7: 4.3 ms
+  8: 4.3 ms
+Ida y vuelta I2S de salida + aire + I2S de entrada: media 4.3 ms, min 4.2, max 4.5 (8 de 8). Resolucion de unos +-4 ms por el DMA.
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+Prueba de resistencia de 30 min. Manten el microfono lejos del altavoz. x para abortar.
+[auto 1] paso 0: monitorear 15 s
+[auto 1] paso 1: grabar ADPCM 10 s
+Grabando en /a002.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 1] paso 2: reproducir ADPCM
+Reproduciendo /a002.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 1] paso 3: grabar WAV 5 s
+Grabando en /g003.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 1] paso 4: reproducir WAV
+Reproduciendo /g003.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 1] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 2] paso 0: monitorear 15 s
+[auto 2] paso 1: grabar ADPCM 10 s
+Grabando en /a004.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 2] paso 2: reproducir ADPCM
+Reproduciendo /a004.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 2] paso 3: grabar WAV 5 s
+Grabando en /g005.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 2] paso 4: reproducir WAV
+Reproduciendo /g005.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 2] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 3] paso 0: monitorear 15 s
+[auto 3] paso 1: grabar ADPCM 10 s
+Grabando en /a006.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 3] paso 2: reproducir ADPCM
+Reproduciendo /a006.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 3] paso 3: grabar WAV 5 s
+Grabando en /g007.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 3] paso 4: reproducir WAV
+Reproduciendo /g007.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 3] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 4] paso 0: monitorear 15 s
+[auto 4] paso 1: grabar ADPCM 10 s
+Grabando en /a008.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 4] paso 2: reproducir ADPCM
+Reproduciendo /a008.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 4] paso 3: grabar WAV 5 s
+Grabando en /g009.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 4] paso 4: reproducir WAV
+Reproduciendo /g009.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 4] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 5] paso 0: monitorear 15 s
+[auto 5] paso 1: grabar ADPCM 10 s
+Grabando en /a010.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 5] paso 2: reproducir ADPCM
+Reproduciendo /a010.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 5] paso 3: grabar WAV 5 s
+Grabando en /g011.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 5] paso 4: reproducir WAV
+Reproduciendo /g011.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 5] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 6] paso 0: monitorear 15 s
+[auto 6] paso 1: grabar ADPCM 10 s
+Grabando en /a012.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 6] paso 2: reproducir ADPCM
+Reproduciendo /a012.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 6] paso 3: grabar WAV 5 s
+Grabando en /g013.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 6] paso 4: reproducir WAV
+Reproduciendo /g013.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 6] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 7] paso 0: monitorear 15 s
+[auto 7] paso 1: grabar ADPCM 10 s
+Grabando en /a014.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 7] paso 2: reproducir ADPCM
+Reproduciendo /a014.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 7] paso 3: grabar WAV 5 s
+Grabando en /g015.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 7] paso 4: reproducir WAV
+Reproduciendo /g015.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 7] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 8] paso 0: monitorear 15 s
+[auto 8] paso 1: grabar ADPCM 10 s
+Grabando en /a016.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 8] paso 2: reproducir ADPCM
+Reproduciendo /a016.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 8] paso 3: grabar WAV 5 s
+Grabando en /g017.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 8] paso 4: reproducir WAV
+Reproduciendo /g017.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 8] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 9] paso 0: monitorear 15 s
+[auto 9] paso 1: grabar ADPCM 10 s
+Grabando en /a018.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 9] paso 2: reproducir ADPCM
+Reproduciendo /a018.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 9] paso 3: grabar WAV 5 s
+Grabando en /g019.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 9] paso 4: reproducir WAV
+Reproduciendo /g019.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 9] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 10] paso 0: monitorear 15 s
+[auto 10] paso 1: grabar ADPCM 10 s
+Grabando en /a020.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 10] paso 2: reproducir ADPCM
+Reproduciendo /a020.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 10] paso 3: grabar WAV 5 s
+Grabando en /g021.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 10] paso 4: reproducir WAV
+Reproduciendo /g021.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 10] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 11] paso 0: monitorear 15 s
+[auto 11] paso 1: grabar ADPCM 10 s
+Grabando en /a022.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 11] paso 2: reproducir ADPCM
+Reproduciendo /a022.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 11] paso 3: grabar WAV 5 s
+Grabando en /g023.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 11] paso 4: reproducir WAV
+Reproduciendo /g023.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 11] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 12] paso 0: monitorear 15 s
+[auto 12] paso 1: grabar ADPCM 10 s
+Grabando en /a024.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 12] paso 2: reproducir ADPCM
+Reproduciendo /a024.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 12] paso 3: grabar WAV 5 s
+Grabando en /g025.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 12] paso 4: reproducir WAV
+Reproduciendo /g025.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 12] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 13] paso 0: monitorear 15 s
+[auto 13] paso 1: grabar ADPCM 10 s
+Grabando en /a026.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 13] paso 2: reproducir ADPCM
+Reproduciendo /a026.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 13] paso 3: grabar WAV 5 s
+Grabando en /g027.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 13] paso 4: reproducir WAV
+Reproduciendo /g027.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 13] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 14] paso 0: monitorear 15 s
+[auto 14] paso 1: grabar ADPCM 10 s
+Grabando en /a028.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 14] paso 2: reproducir ADPCM
+Reproduciendo /a028.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 14] paso 3: grabar WAV 5 s
+Grabando en /g029.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 14] paso 4: reproducir WAV
+Reproduciendo /g029.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 14] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 15] paso 0: monitorear 15 s
+[auto 15] paso 1: grabar ADPCM 10 s
+Grabando en /a030.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 15] paso 2: reproducir ADPCM
+Reproduciendo /a030.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 15] paso 3: grabar WAV 5 s
+Grabando en /g031.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 15] paso 4: reproducir WAV
+Reproduciendo /g031.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 15] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 16] paso 0: monitorear 15 s
+[auto 16] paso 1: grabar ADPCM 10 s
+Grabando en /a032.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 16] paso 2: reproducir ADPCM
+Reproduciendo /a032.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 16] paso 3: grabar WAV 5 s
+Grabando en /g033.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 16] paso 4: reproducir WAV
+Reproduciendo /g033.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 16] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 17] paso 0: monitorear 15 s
+[auto 17] paso 1: grabar ADPCM 10 s
+Grabando en /a034.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 17] paso 2: reproducir ADPCM
+Reproduciendo /a034.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 17] paso 3: grabar WAV 5 s
+Grabando en /g035.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 17] paso 4: reproducir WAV
+Reproduciendo /g035.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 17] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.8 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 18] paso 0: monitorear 15 s
+[auto 18] paso 1: grabar ADPCM 10 s
+Grabando en /a036.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 18] paso 2: reproducir ADPCM
+Reproduciendo /a036.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 18] paso 3: grabar WAV 5 s
+Grabando en /g037.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 18] paso 4: reproducir WAV
+Reproduciendo /g037.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 18] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 19] paso 0: monitorear 15 s
+[auto 19] paso 1: grabar ADPCM 10 s
+Grabando en /a038.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 19] paso 2: reproducir ADPCM
+Reproduciendo /a038.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 19] paso 3: grabar WAV 5 s
+Grabando en /g039.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 19] paso 4: reproducir WAV
+Reproduciendo /g039.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 19] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 20] paso 0: monitorear 15 s
+[auto 20] paso 1: grabar ADPCM 10 s
+Grabando en /a040.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 20] paso 2: reproducir ADPCM
+Reproduciendo /a040.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 20] paso 3: grabar WAV 5 s
+Grabando en /g041.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 20] paso 4: reproducir WAV
+Reproduciendo /g041.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 20] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 21] paso 0: monitorear 15 s
+[auto 21] paso 1: grabar ADPCM 10 s
+Grabando en /a042.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 21] paso 2: reproducir ADPCM
+Reproduciendo /a042.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 21] paso 3: grabar WAV 5 s
+Grabando en /g043.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 21] paso 4: reproducir WAV
+Reproduciendo /g043.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 21] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 22] paso 0: monitorear 15 s
+[auto 22] paso 1: grabar ADPCM 10 s
+Grabando en /a044.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 22] paso 2: reproducir ADPCM
+Reproduciendo /a044.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 22] paso 3: grabar WAV 5 s
+Grabando en /g045.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 22] paso 4: reproducir WAV
+Reproduciendo /g045.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 22] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 23] paso 0: monitorear 15 s
+[auto 23] paso 1: grabar ADPCM 10 s
+Grabando en /a046.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 23] paso 2: reproducir ADPCM
+Reproduciendo /a046.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 23] paso 3: grabar WAV 5 s
+Grabando en /g047.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 23] paso 4: reproducir WAV
+Reproduciendo /g047.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 23] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 24] paso 0: monitorear 15 s
+[auto 24] paso 1: grabar ADPCM 10 s
+Grabando en /a048.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 24] paso 2: reproducir ADPCM
+Reproduciendo /a048.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 24] paso 3: grabar WAV 5 s
+Grabando en /g049.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 24] paso 4: reproducir WAV
+Reproduciendo /g049.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 24] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 25] paso 0: monitorear 15 s
+[auto 25] paso 1: grabar ADPCM 10 s
+Grabando en /a050.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 25] paso 2: reproducir ADPCM
+Reproduciendo /a050.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 25] paso 3: grabar WAV 5 s
+Grabando en /g051.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 25] paso 4: reproducir WAV
+Reproduciendo /g051.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 25] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 26] paso 0: monitorear 15 s
+[auto 26] paso 1: grabar ADPCM 10 s
+Grabando en /a052.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 26] paso 2: reproducir ADPCM
+Reproduciendo /a052.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 26] paso 3: grabar WAV 5 s
+Grabando en /g053.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 26] paso 4: reproducir WAV
+Reproduciendo /g053.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 26] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.8 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 27] paso 0: monitorear 15 s
+[auto 27] paso 1: grabar ADPCM 10 s
+Grabando en /a054.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 27] paso 2: reproducir ADPCM
+Reproduciendo /a054.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 27] paso 3: grabar WAV 5 s
+Grabando en /g055.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 27] paso 4: reproducir WAV
+Reproduciendo /g055.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 27] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 28] paso 0: monitorear 15 s
+[auto 28] paso 1: grabar ADPCM 10 s
+Grabando en /a056.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 28] paso 2: reproducir ADPCM
+Reproduciendo /a056.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 28] paso 3: grabar WAV 5 s
+Grabando en /g057.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 28] paso 4: reproducir WAV
+Reproduciendo /g057.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 28] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 29] paso 0: monitorear 15 s
+[auto 29] paso 1: grabar ADPCM 10 s
+Grabando en /a058.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 29] paso 2: reproducir ADPCM
+Reproduciendo /a058.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 29] paso 3: grabar WAV 5 s
+Grabando en /g059.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 29] paso 4: reproducir WAV
+Reproduciendo /g059.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 29] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.8 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 30] paso 0: monitorear 15 s
+[auto 30] paso 1: grabar ADPCM 10 s
+Grabando en /a060.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 30] paso 2: reproducir ADPCM
+Reproduciendo /a060.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 30] paso 3: grabar WAV 5 s
+Grabando en /g061.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 30] paso 4: reproducir WAV
+Reproduciendo /g061.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 30] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.8 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 31] paso 0: monitorear 15 s
+[auto 31] paso 1: grabar ADPCM 10 s
+Grabando en /a062.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 31] paso 2: reproducir ADPCM
+Reproduciendo /a062.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 31] paso 3: grabar WAV 5 s
+Grabando en /g063.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 31] paso 4: reproducir WAV
+Reproduciendo /g063.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 31] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 32] paso 0: monitorear 15 s
+[auto 32] paso 1: grabar ADPCM 10 s
+Grabando en /a064.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 32] paso 2: reproducir ADPCM
+Reproduciendo /a064.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 32] paso 3: grabar WAV 5 s
+Grabando en /g065.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 32] paso 4: reproducir WAV
+Reproduciendo /g065.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 32] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+[auto 33] paso 0: monitorear 15 s
+[auto 33] paso 1: grabar ADPCM 10 s
+Grabando en /a066.wav (IMA ADPCM, tiempo limitado). Escribe x para parar.
+Listo: 317 bloques, 81152 bytes de audio.
+[auto 33] paso 2: reproducir ADPCM
+Reproduciendo /a066.wav: IMA ADPCM, 16000 Hz, 1 canal(es).
+[auto 33] paso 3: grabar WAV 5 s
+Grabando en /g067.wav (WAV PCM16, tiempo limitado). Escribe x para parar.
+Listo: 80128 muestras (5.01 s).
+[auto 33] paso 4: reproducir WAV
+Reproduciendo /g067.wav: PCM16, 16000 Hz, 1 canal(es).
+[auto 33] paso 5: RAM 5 s
+Bufer de 80000 muestras: int16 = 160000 bytes, float = 320000 bytes, alojado en SRAM interna. Grabando 5 s...
+Ecualizador aplicado a la grabacion: 161.9 ciclos por muestra (EQ de 3 biquads con conversion).
+Reproduciendo la grabacion de RAM (con el ecualizador ya aplicado).
+=== Fin de la prueba de resistencia: 33 ciclos en 30 min ===
+errores de paso: 0 | desbordamientos de cola: 0 | subdesbordamientos monitor: 0, reproduccion: 0 | errores de SD: 0 | realimentaciones: 0
+Reinicios: ninguno si no viste un nuevo mensaje de arranque (ESP-ROM) durante la prueba.
+--- estado (1830.3 s desde el ultimo reinicio de contadores) ---
+modo: reposo | fs salida 16000 Hz | EQ on (+0, +0, +0 dB) | filtro 0 | pasa-altos entrada on | vol 0.1 | ganancia grabacion 4
+carga (tiempo de calculo / tiempo real): nucleo 0 = rx 0.50 % + io 0.56 % = 1.06 % | nucleo 1 = dsp 0.71 % + ui 0.73 % = 1.45 %
+dsp por bloque de 128 muestras (presupuesto 8.00 ms): min 34 us, prom 90 us, max 204 us (2.55 % del presupuesto en el peor caso)
+desbordamientos de la cola de entrada: 0 | subdesbordamientos monitor: 0, reproduccion: 0 | errores de SD: 0 | realimentaciones: 0 | maxima escritura SD 10.19 ms
+memoria: heap interno libre 80148 bytes (minimo historico 75524) | PSRAM libre 0 bytes | pila libre minima: rx 3224, io 9492, dsp 3200 bytes
+--- MP3 /prueba_128k.mp3 ---
+1227 tramas, 44100 Hz, 2 canal(es), 32.1 s de audio | bitrate leido por Helix (medio) 128 kbit/s | bitrate real del archivo 128 kbit/s
+decodificacion por trama (presupuesto 26.12 ms): min 3.33 ms, prom 3.79 ms, max 4.12 ms (15.8 % del presupuesto en el peor caso) | tramas que exceden el presupuesto: 0
+carga del decodificador en el nucleo 0: 14.6 % del tiempo real (promedio 3.79 ms por trama de 26.12 ms)
+subdesbordamientos de la cola de salida durante el archivo: 0 | cola minima observada 3072 bytes (35 ms de audio, cola total 16384 bytes)
+memoria del decodificador: heap interno 31940 bytes, PSRAM 0 bytes (se mide en la primera trama)
+DMA de salida: 4 buffers de 64 muestras = 5.8 ms a 44100 Hz
+latencia de diseno en monitorear (a 16000 Hz): DMA de entrada 4.0 a 16.0 ms + bloque de entrada 8.0 ms + calculo 90 us + DMA de salida 4.0 a 16.0 ms

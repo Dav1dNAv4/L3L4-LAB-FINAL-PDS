@@ -1,0 +1,46 @@
+{
+ "p2": {
+  "z_20Hz": 0.1976096731634309,
+  "z_20kHz": 24.57512591192168,
+  "Tq_min_dB": -4.982347040915036,
+  "f_Tq_min": 3309.236648933457,
+  "Tq_at_1k": 3.369107244118982,
+  "Tq_at_20k": 160.33134268495087
+ },
+ "p1c": {
+  "att_stop_dB": -88.60473087668393,
+  "ancho_transicion_Hz_3a60dB": 382.2376854056034,
+  "cruce_adyacentes_dB": -3.017241513925204,
+  "f_cruce_Hz": 689.104559604468,
+  "ancho_banda_Hz": 689.0625
+ },
+ "p1d": {
+  "1 kHz": {
+   "max_m": 1,
+   "fuga_adyacentes_dB": -42.06062553378591
+  },
+  "5 kHz": {
+   "max_m": 7,
+   "fuga_adyacentes_dB": -25.979348418061768
+  },
+  "10.5 kHz": {
+   "max_m": 15,
+   "fuga_adyacentes_dB": -22.65033553588573
+  },
+  "suma": {
+   "max_m": 1,
+   "fuga_adyacentes_dB": null
+  }
+ },
+ "p1e": {
+  "retardo": 481,
+  "SER_dB": 34.40766990580558,
+  "ganancia": 0.2498898603045224,
+  "retardo_teorico": 481
+ },
+ "p1a": {
+  "directo_mult_por_muestra": 512.0,
+  "polifasico_mult_por_muestra": 80.0,
+  "razon": 6.4
+ }
+}

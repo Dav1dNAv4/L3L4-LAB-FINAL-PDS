@@ -1,0 +1,7 @@
+=== P0 Prueba de la placa (placa 4, ESP32-S3 SuperMini) ===
+Modelo de chip   : ESP32-S3 rev 2
+Nucleos          : 2
+CPU MHz          : 240
+Flash bytes      : 16777216
+Heap libre bytes : 359804
+PSRAM bytes      : 8388608 (0 si la placa no tiene)

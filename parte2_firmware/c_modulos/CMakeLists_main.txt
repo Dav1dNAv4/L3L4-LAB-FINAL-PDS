@@ -1,0 +1,1 @@
+idf_component_register(SRCS "hito1_main.c" INCLUDE_DIRS ".")
