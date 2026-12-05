@@ -1,0 +1,14 @@
+Comentarios anotados por el alumno (resumen por audio, orden de reproduccion: E1 a E4 transitorios, E5 a E8 tono_ruido, E9 a E12 musica_densa):
+E1 suena como ahogado
+E2 suena limpio y nitido
+E3 no cambia
+E4 no cambia
+E5 suena grave
+E6 suena grave (igual que E5)
+E7 suena ahogado, como borroso
+E8 es el mas nitido
+E9 no suena mal
+E10 suena ahogado
+E11 es el mas nitido
+E12 suena como el primero
+Nota: los puntajes los dictaron los oyentes; no hay hojas firmadas, los anoto el alumno.

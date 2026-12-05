@@ -1,0 +1,176 @@
+MT417 Parte I, 27-Nov-2026 02:32:47
+
+== P1 banco polifasico ==
+(a) max |polifasico - filtrado directo| = 3.16e-14 (C[n] = h[n] (-1)^floor(n/64))
+    multiplicaciones por muestra: filtrado completo 16384, con diezmado 512, polifasico 80 (512 ventana + 64x32 matriz cada 32 muestras)
+(b) trama de 1152 muestras -> 36 filas x 32 subbandas = 2 granulos de 18x32
+(c) prototipo: -1 dB en 285 Hz, -3 dB en 345 Hz (nominal fs/128 = 345 Hz); ultima frecuencia sobre -90 dB: 684 Hz; atenuacion tras 2 fc: 95.5 dB
+    transicion (-1 dB a -90 dB) = 398 Hz; nivel en la frontera entre subbandas adyacentes: media -3.0 dB (min -3.0, max -3.0)
+(d) 1 kHz: subbanda esperada 1 (maximo en 1); fuga a adyacentes -64.6 dB; resto <= -107.1 dB
+(d) 5 kHz: subbanda esperada 7 (maximo en 7); fuga a adyacentes -22.0 dB; resto <= -106.5 dB
+(d) 10.5 kHz: subbanda esperada 15 (maximo en 15); fuga a adyacentes -19.8 dB; resto <= -106.8 dB
+(e) retardo analisis+sintesis medido: 481 muestras (teorico 480+1 = 481); SER de reconstruccion = 84.9 dB
+
+== P2 modelo psicoacustico ==
+(a) 73 particiones (~1/3 Bark) sobre 513 lineas FFT; z(20 kHz) = 24.6 Bark
+(b) tono estacionario: c cerca del pico = 0.432 ; ruido de fondo (>5 kHz) c = 0.721
+(e/f) tono_ruido: PE aprox. media 484, maxima 552; granulos cortos 0 de 309
+(e/f) musica_densa: PE aprox. media 595, maxima 625; granulos cortos 0 de 309
+(e/f) transitorios: PE aprox. media 482, maxima 657; granulos cortos 0 de 309
+
+== P3 MDCT, conmutacion y alias ==
+(a,b) PR por TDAC (error max, ignorando el primer y ultimo granulo):
+    solo largos                                  2.61e-14
+    larga-inicio-cortos-parada                   2.06e-14
+    transiciones 1-2-3-1-2-3                     2.66e-14
+    inicio seguido de parada (1>3)               2.64e-14
+    ILEGAL: largo-corto sin ventana de inicio    1.35e+00
+    ILEGAL: parada seguida de parada             1.31e+00
+    Princen-Bradley (tipo 0): 4.4e-16 ; ec. (8) para pares 0>0, 0>1, 3>0, 3>1: energia 4.4e-16 4.4e-16 4.4e-16 4.4e-16, simetria 3.3e-16 3.3e-16 3.3e-16 3.3e-16
+(d) cs^2 + ca^2 = 1: error max 4.4e-16
+    energia fuera de +-3 lineas, media sobre el barrido: con mariposas -29.2 dB, sin -24.3 dB
+(e) largo: 38.28 Hz por linea, paso 13.06 ms, ventana 26.12 ms; corto: 114.84 Hz, paso 4.35 ms, ventana 8.71 ms
+    anchura de las particiones del P2: 43 Hz (500 Hz), 129 Hz (2 kHz), 474 Hz (8 kHz); resolucion FFT 43.1 Hz
+{Index exceeds the number of array elements. Index must not exceed 177408.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_parte1>p3_mdct', 'C:\Users\david\Downloads\MT417_Parte1_MATLAB\main_parte1.m', 207)" style="font-weight:bold">main_parte1>p3_mdct</a> (<a href="matlab: opentoline('C:\Users\david\Downloads\MT417_Parte1_MATLAB\main_parte1.m',207,0)">line 207</a>)
+    mp3 = mp3_encode(x, 64, k == 2); y = mp3_decode(mp3); d = mp3_metrics('align', x, y); ys{k} = y(1+d:numel(x)+d); e = ys{k} - x(1:numel(ys{k}));
+                                                                                                  ^^^^^^^^^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_parte1', 'C:\Users\david\Downloads\MT417_Parte1_MATLAB\main_parte1.m', 21)" style="font-weight:bold">main_parte1</a> (<a href="matlab: opentoline('C:\Users\david\Downloads\MT417_Parte1_MATLAB\main_parte1.m',21,0)">line 21</a>)
+p1_banco(ctx); p2_psico(ctx); p3_mdct(ctx); p4_cuant(ctx); p5_flujo(ctx); p6_eval(ctx);
+                              ^^^^^^^^^^^^
+} 
+clc; main_parte1('completo','real')
+MT417 Parte I, 27-Nov-2026 02:36:22
+
+== P1 banco polifasico ==
+(a) max |polifasico - filtrado directo| = 3.16e-14 (C[n] = h[n] (-1)^floor(n/64))
+    multiplicaciones por muestra: filtrado completo 16384, con diezmado 512, polifasico 80 (512 ventana + 64x32 matriz cada 32 muestras)
+(b) trama de 1152 muestras -> 36 filas x 32 subbandas = 2 granulos de 18x32
+(c) prototipo: -1 dB en 285 Hz, -3 dB en 345 Hz (nominal fs/128 = 345 Hz); ultima frecuencia sobre -90 dB: 684 Hz; atenuacion tras 2 fc: 95.5 dB
+    transicion (-1 dB a -90 dB) = 398 Hz; nivel en la frontera entre subbandas adyacentes: media -3.0 dB (min -3.0, max -3.0)
+(d) 1 kHz: subbanda esperada 1 (maximo en 1); fuga a adyacentes -64.6 dB; resto <= -107.1 dB
+(d) 5 kHz: subbanda esperada 7 (maximo en 7); fuga a adyacentes -22.0 dB; resto <= -106.5 dB
+(d) 10.5 kHz: subbanda esperada 15 (maximo en 15); fuga a adyacentes -19.8 dB; resto <= -106.8 dB
+(e) retardo analisis+sintesis medido: 481 muestras (teorico 480+1 = 481); SER de reconstruccion = 84.9 dB
+
+== P2 modelo psicoacustico ==
+(a) 73 particiones (~1/3 Bark) sobre 513 lineas FFT; z(20 kHz) = 24.6 Bark
+(b) tono estacionario: c cerca del pico = 0.690 ; ruido de fondo (>5 kHz) c = 0.728
+(e/f) tono_ruido: PE aprox. media 483, maxima 560; granulos cortos 0 de 235
+(e/f) musica_densa: PE aprox. media 594, maxima 621; granulos cortos 0 de 235
+(e/f) transitorios: PE aprox. media 459, maxima 572; granulos cortos 0 de 235
+
+== P3 MDCT, conmutacion y alias ==
+(a,b) PR por TDAC (error max, ignorando el primer y ultimo granulo):
+    solo largos                                  2.61e-14
+    larga-inicio-cortos-parada                   2.06e-14
+    transiciones 1-2-3-1-2-3                     2.66e-14
+    inicio seguido de parada (1>3)               2.64e-14
+    ILEGAL: largo-corto sin ventana de inicio    1.35e+00
+    ILEGAL: parada seguida de parada             1.31e+00
+    Princen-Bradley (tipo 0): 4.4e-16 ; ec. (8) para pares 0>0, 0>1, 3>0, 3>1: energia 4.4e-16 4.4e-16 4.4e-16 4.4e-16, simetria 3.3e-16 3.3e-16 3.3e-16 3.3e-16
+(d) cs^2 + ca^2 = 1: error max 4.4e-16
+    energia fuera de +-3 lineas, media sobre el barrido: con mariposas -29.2 dB, sin -24.3 dB
+(e) largo: 38.28 Hz por linea, paso 13.06 ms, ventana 26.12 ms; corto: 114.84 Hz, paso 4.35 ms, ventana 8.71 ms
+    anchura de las particiones del P2: 43 Hz (500 Hz), 129 Hz (2 kHz), 474 Hz (8 kHz); resolucion FFT 43.1 Hz
+(f) solo largos: energia media del error en los 10 ms previos al ataque = NaN dB (0 ataques)
+(f) conmutacion: energia media del error en los 10 ms previos al ataque = NaN dB (0 ataques)
+    diferencia (largos - conmutacion) = NaN dB
+{Index exceeds array bounds.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_parte1>p3_mdct', 'C:\Users\david\Downloads\MT417_Parte1_MATLAB\main_parte1.m', 213)" style="font-weight:bold">main_parte1>p3_mdct</a> (<a href="matlab: opentoline('C:\Users\david\Downloads\MT417_Parte1_MATLAB\main_parte1.m',213,0)">line 213</a>)
+j = 2; seg = max(1, onsets(j)-1500):min(numel(x), onsets(j)+700); tm = (seg - onsets(j))/fs*1000;
+                    ^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('main_parte1', 'C:\Users\david\Downloads\MT417_Parte1_MATLAB\main_parte1.m', 21)" style="font-weight:bold">main_parte1</a> (<a href="matlab: opentoline('C:\Users\david\Downloads\MT417_Parte1_MATLAB\main_parte1.m',21,0)">line 21</a>)
+p1_banco(ctx); p2_psico(ctx); p3_mdct(ctx); p4_cuant(ctx); p5_flujo(ctx); p6_eval(ctx);
+                              ^^^^^^^^^^^^
+} 
+clc; delete(fullfile('tablas_real','log_parte1.txt')); main_parte1('completo','real')
+[Warning: The resource 'tablas_real\log_parte1.txt' is currently in use.] 
+MT417 Parte I, 27-Nov-2026 02:39:43
+
+== P1 banco polifasico ==
+(a) max |polifasico - filtrado directo| = 3.16e-14 (C[n] = h[n] (-1)^floor(n/64))
+    multiplicaciones por muestra: filtrado completo 16384, con diezmado 512, polifasico 80 (512 ventana + 64x32 matriz cada 32 muestras)
+(b) trama de 1152 muestras -> 36 filas x 32 subbandas = 2 granulos de 18x32
+(c) prototipo: -1 dB en 285 Hz, -3 dB en 345 Hz (nominal fs/128 = 345 Hz); ultima frecuencia sobre -90 dB: 684 Hz; atenuacion tras 2 fc: 95.5 dB
+    transicion (-1 dB a -90 dB) = 398 Hz; nivel en la frontera entre subbandas adyacentes: media -3.0 dB (min -3.0, max -3.0)
+(d) 1 kHz: subbanda esperada 1 (maximo en 1); fuga a adyacentes -64.6 dB; resto <= -107.1 dB
+(d) 5 kHz: subbanda esperada 7 (maximo en 7); fuga a adyacentes -22.0 dB; resto <= -106.5 dB
+(d) 10.5 kHz: subbanda esperada 15 (maximo en 15); fuga a adyacentes -19.8 dB; resto <= -106.8 dB
+(e) retardo analisis+sintesis medido: 481 muestras (teorico 480+1 = 481); SER de reconstruccion = 84.9 dB
+
+== P2 modelo psicoacustico ==
+(a) 73 particiones (~1/3 Bark) sobre 513 lineas FFT; z(20 kHz) = 24.6 Bark
+(b) tono estacionario: c cerca del pico = 0.690 ; ruido de fondo (>5 kHz) c = 0.728
+(e/f) tono_ruido: PE aprox. media 483, maxima 560; granulos cortos 0 de 235
+(e/f) musica_densa: PE aprox. media 594, maxima 621; granulos cortos 0 de 235
+(e/f) transitorios: PE aprox. media 331, maxima 571; granulos cortos 9 de 235
+
+== P3 MDCT, conmutacion y alias ==
+(a,b) PR por TDAC (error max, ignorando el primer y ultimo granulo):
+    solo largos                                  2.61e-14
+    larga-inicio-cortos-parada                   2.06e-14
+    transiciones 1-2-3-1-2-3                     2.66e-14
+    inicio seguido de parada (1>3)               2.64e-14
+    ILEGAL: largo-corto sin ventana de inicio    1.35e+00
+    ILEGAL: parada seguida de parada             1.31e+00
+    Princen-Bradley (tipo 0): 4.4e-16 ; ec. (8) para pares 0>0, 0>1, 3>0, 3>1: energia 4.4e-16 4.4e-16 4.4e-16 4.4e-16, simetria 3.3e-16 3.3e-16 3.3e-16 3.3e-16
+(d) cs^2 + ca^2 = 1: error max 4.4e-16
+    energia fuera de +-3 lineas, media sobre el barrido: con mariposas -29.2 dB, sin -24.3 dB
+(e) largo: 38.28 Hz por linea, paso 13.06 ms, ventana 26.12 ms; corto: 114.84 Hz, paso 4.35 ms, ventana 8.71 ms
+    anchura de las particiones del P2: 43 Hz (500 Hz), 129 Hz (2 kHz), 474 Hz (8 kHz); resolucion FFT 43.1 Hz
+(f) solo largos: energia media del error en los 10 ms previos al ataque = -19.4 dB (12 ataques)
+(f) conmutacion: energia media del error en los 10 ms previos al ataque = -19.6 dB (12 ataques)
+    diferencia (largos - conmutacion) = 0.2 dB
+
+== P4 cuantificacion y codificacion ==
+(a) ganancia en ECM del desplazamiento 0.4054 respecto de 0.5 a igual tasa (dB) para [0.5 1 1.5 2 3] bit/coef: [1.58 1.54 0.53 0.08 -0.24]
+(b) evaluaciones de bits por granulo: binaria [9 9 9 9 9], lineal descendente [89 89 88 87 87] (mismo gg)
+(c) bandas sobre la mascara antes 3, despues 0; factores de escala no nulos: 6
+(d) Huffman (solo longitud del codigo, sin signos ni linbits), tablas con >=20 pares:
+    <strong>tabla</strong>    <strong>pares</strong>    <strong>L_media_bits</strong>    <strong>H_empirica_bits</strong>    <strong>L_menos_H</strong>
+    <strong>_____</strong>    <strong>_____</strong>    <strong>____________</strong>    <strong>_______________</strong>    <strong>_________</strong>
+
+      2       248        2.0887            2.005         0.083744 
+      3      2026        2.6994           2.6504         0.049045 
+      5       354        2.5904           2.4098          0.18055 
+      6      3080        3.2607           3.2199         0.040818 
+      8      2204        3.2305           3.1663         0.064182 
+      9      4848        4.0025           3.9048         0.097664 
+     11       234        3.6795           3.4622          0.21732 
+     12      6352        4.6014           4.4593          0.14204 
+     15      4156        6.1566           5.8087          0.34795 
+     24      5677        7.8135           7.3518          0.46161 
+     25      2809        7.7401           7.2951          0.44499 
+     26       109        8.0183           6.1451           1.8732 
+
+(e) scfsi: 160 bits ahorrados en 117 tramas (0.06 % de los 266906 bits de datos); granulos 1 con algun grupo compartido: 26
+(f) reserva: media 490 bytes, maxima 511 (limite 511); correlacion reserva/PE = -0.26
+
+== P5 flujo de bits y decodificador ==
+(a) cabecera de la trama 1: FF FB 90 C4  -> sincronia 0xFFF, MPEG-1, capa III, sin CRC, 128 kbit/s, 44.1 kHz, relleno 0, modo mono
+    bytes por trama (primeras 12): [417 418 418 418 418 418 418 418 418 418 418 418] ; media 40 tramas = 417.950, teorico 144R/fs = 417.959
+    CRC-16 (x^16+x^15+x^2+1) de los bits protegidos de la trama 1: 0xB423 ; con un bit de la informacion lateral cambiado: 0x643E (la trama emitida no usa proteccion)
+(c) decodificador vs reconstruccion local del codificador: error max 0.00e+00, tipos de bloque cortos: 0
+    ffmpeg no esta disponible en este equipo: la interoperabilidad se verifico externamente (ver informe)
+(d) BER 1e-05: 6 bits invertidos, 0 granulos con codigo invalido (silenciados), SNR respecto de la salida limpia 18.4 dB
+(d) BER 1e-04: 43 bits invertidos, 0 granulos con codigo invalido (silenciados), SNR respecto de la salida limpia 16.5 dB
+
+== P6 evaluacion ==
+musica_densa   64 kbps:  24450 B, razon 10.93, tasa real 64.6, SNR 15.3 dB, SNRseg 15.5, NMR -7.8 dB (0.0 % sobre), enc 7.9 s, dec 0.4 s | LAME 24450 B SNR 17.6 NMR -10.1
+musica_densa   96 kbps:  36675 B, razon 7.29, tasa real 96.8, SNR 21.7 dB, SNRseg 21.7, NMR -13.1 dB (0.0 % sobre), enc 5.2 s, dec 0.4 s | LAME 36676 B SNR 22.4 NMR -14.6
+musica_densa  128 kbps:  48901 B, razon 5.47, tasa real 129.1, SNR 26.2 dB, SNRseg 26.2, NMR -17.5 dB (0.0 % sobre), enc 3.8 s, dec 0.5 s | LAME 48901 B SNR 24.5 NMR -17.3
+musica_densa  192 kbps:  73351 B, razon 3.64, tasa real 193.7, SNR 32.5 dB, SNRseg 32.5, NMR -23.8 dB (0.0 % sobre), enc 3.8 s, dec 0.6 s | LAME 73351 B SNR 29.7 NMR -23.2
+tono_ruido     64 kbps:  24450 B, razon 10.93, tasa real 64.6, SNR 26.1 dB, SNRseg 25.7, NMR -11.4 dB (0.0 % sobre), enc 7.8 s, dec 0.3 s | LAME 24450 B SNR 22.5 NMR -11.8
+tono_ruido     96 kbps:  36675 B, razon 7.29, tasa real 96.8, SNR 34.3 dB, SNRseg 34.0, NMR -17.8 dB (0.0 % sobre), enc 6.6 s, dec 0.4 s | LAME 36676 B SNR 25.7 NMR -15.9
+tono_ruido    128 kbps:  48901 B, razon 5.47, tasa real 129.1, SNR 42.5 dB, SNRseg 42.0, NMR -24.3 dB (0.0 % sobre), enc 4.5 s, dec 0.4 s | LAME 48901 B SNR 25.9 NMR -18.2
+tono_ruido    192 kbps:  73351 B, razon 3.64, tasa real 193.7, SNR 50.5 dB, SNRseg 50.0, NMR -31.9 dB (0.0 % sobre), enc 3.6 s, dec 0.5 s | LAME 73351 B SNR 30.5 NMR -24.3
+transitorios   64 kbps:  24450 B, razon 10.93, tasa real 64.6, SNR 25.8 dB, SNRseg 25.1, NMR -15.9 dB (0.0 % sobre), enc 3.5 s, dec 0.3 s | LAME 24450 B SNR 23.2 NMR -17.4
+transitorios   96 kbps:  36675 B, razon 7.29, tasa real 96.8, SNR 33.6 dB, SNRseg 32.8, NMR -22.9 dB (0.0 % sobre), enc 3.3 s, dec 0.3 s | LAME 36676 B SNR 25.6 NMR -21.8
+transitorios  128 kbps:  48901 B, razon 5.47, tasa real 129.1, SNR 40.0 dB, SNRseg 39.2, NMR -28.7 dB (0.0 % sobre), enc 3.3 s, dec 0.4 s | LAME 48901 B SNR 26.0 NMR -23.6
+transitorios  192 kbps:  73351 B, razon 3.64, tasa real 193.7, SNR 49.5 dB, SNRseg 49.0, NMR -38.0 dB (0.0 % sobre), enc 3.4 s, dec 0.4 s | LAME 73351 B SNR 30.4 NMR -28.8
+(d) estimulos MUSHRA simplificada en C:\Users\david\Downloads\MT417_Parte1_MATLAB\salida_matlab_real\mushra (referencia oculta, ancla 3.5 kHz y codec); la sesion con oyentes la realiza el grupo
+(f) tiempo de codificacion 10.00 s para 3.0 s de audio (factor de tiempo real 3.30); decodificacion 0.65 s (0.216). Bloques dominantes: huff_plan, quant_loops, huff_write | huff_read, mp3_decode, polyphase_synthesis
+Listo en 181 s

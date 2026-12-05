@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm]{geometry}\usepackage{xcolor,graphicx,booktabs,array,enumitem,fancyhdr,titlesec}
+\definecolor{guinda}{HTML}{7B1E3A}
+\titleformat{\section}{\large\bfseries\color{guinda}}{\thesection.}{0.5em}{}[\titlerule]
+\pagestyle{fancy}\fancyhf{}\lhead{MT417 Laboratorios 3 y 4}\rhead{Prueba de escucha}\cfoot{\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{guinda}\leaders\hrule height 0.8pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\cas}{\rule{0pt}{18pt}}
+\begin{document}
+\begin{center}
+\includegraphics[height=1.6cm]{logo_uni.png}\\[4pt]
+{\Large\bfseries\color{guinda} Prueba de escucha del códec MP3 propio}\\[2pt]
+Formulario para el oyente y plantilla de resultados
+\end{center}
+
+\section{Qué se evalúa}
+Se evalúa la calidad de audio de 12 archivos \texttt{.wav}, tres fragmentos con cuatro versiones cada uno. En cada fragmento hay, mezcladas y sin identificar, la versión original (referencia oculta), el códec propio a dos tasas, 128 y 64 kbit/s, y una versión limitada a 3.5 kHz (ancla). No se te dice cuál es cuál. Es una versión simplificada de MUSHRA: no hay referencia visible, así que cada puntaje es absoluto.
+
+\section{Cómo hacerla}
+\begin{enumerate}[itemsep=1pt]
+\item Usa audífonos cerrados o buenos parlantes en un cuarto silencioso, y deja el volumen fijo durante toda la prueba.
+\item Escucha cada archivo completo, las veces que quieras, y en el orden que prefieras.
+\item Puntúa de 0 a 100 qué tan limpio y fiel suena: 100 es sin defectos audibles y 0 es muy malo. Dentro de un mismo fragmento, usa distintos puntajes si percibes diferencias.
+\item No intentes adivinar cuál es el códec; puntúa lo que oyes.
+\item No pongas tu nombre: solo el código de oyente que te asigne el aplicador.
+\end{enumerate}
+
+\section{Hoja de respuestas}
+Código de oyente: \underline{\hspace{3cm}} \quad Equipo de escucha (audífonos o parlantes): \underline{\hspace{4.5cm}}\\
+Fecha: \underline{\hspace{3cm}} \quad Comentarios (artefactos que notaste, cansancio, ruido del cuarto): \underline{\hspace{4cm}}
+
+\vspace{6pt}
+\begin{tabular}{@{}llc@{\hspace{2em}}llc@{\hspace{2em}}llc@{}}\toprule
+\multicolumn{3}{c}{Música densa}&\multicolumn{3}{c}{Tono y ruido}&\multicolumn{3}{c}{Transitorios}\\
+\multicolumn{3}{c}{\footnotesize\texttt{musica\_densa}}&\multicolumn{3}{c}{\footnotesize\texttt{tono\_ruido}}&\multicolumn{3}{c}{\footnotesize\texttt{transitorios}}\\\midrule
+\cas E1&&\underline{\hspace{1.2cm}}&E1&&\underline{\hspace{1.2cm}}&E1&&\underline{\hspace{1.2cm}}\\
+\cas E2&&\underline{\hspace{1.2cm}}&E2&&\underline{\hspace{1.2cm}}&E2&&\underline{\hspace{1.2cm}}\\
+\cas E3&&\underline{\hspace{1.2cm}}&E3&&\underline{\hspace{1.2cm}}&E3&&\underline{\hspace{1.2cm}}\\
+\cas E4&&\underline{\hspace{1.2cm}}&E4&&\underline{\hspace{1.2cm}}&E4&&\underline{\hspace{1.2cm}}\\\bottomrule
+\end{tabular}
+
+\section{Para quien aplica la prueba}
+\begin{itemize}[itemsep=1pt]
+\item Mínimo 5 oyentes. Pasa cada hoja al archivo \texttt{resultados\_prueba\_escucha.csv} (una fila por oyente y archivo; ya trae las filas para O1 a O5, agrega más si hay más oyentes).
+\item No entregues ni abras el archivo \texttt{CLAVE\_NO\_MOSTRAR\_A\_OYENTES.csv} antes de terminar.
+\item Con los puntajes llenos, ejecuta \texttt{python analizar\_escucha.py resultados\_prueba\_escucha.csv CLAVE\_NO\_MOSTRAR\_A\_OYENTES.csv}: da media, desviación e intervalo de confianza del 95\,\% por condición y por fragmento, y señala a quien puntuó la referencia oculta bajo 90.
+\item Con 5 oyentes los intervalos serán anchos; el informe debe decir cuántos oyentes participaron, con qué equipo y que el orden de los archivos no se aleatorizó por oyente.
+\item Los estímulos son los de la carpeta \texttt{salida\_matlab\_real/mushra}; los de \texttt{salida\_matlab/mushra} son de señales sintéticas.
+\end{itemize}
+\end{document}

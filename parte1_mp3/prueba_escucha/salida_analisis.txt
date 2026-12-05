@@ -1,0 +1,28 @@
+Oyentes con datos: 5
+
+Por condicion (todas las muestras):
+  referencia_oculta  n=15 media= 74.9 desv= 17.1 IC95=+-  9.5
+  codec_128k         n=15 media= 80.9 desv= 11.3 IC95=+-  6.2
+  codec_64k          n=15 media= 63.0 desv= 19.6 IC95=+- 10.9
+  ancla_3k5          n=15 media= 38.8 desv=  3.5 IC95=+-  1.9
+
+Por item y condicion:
+  musica_densa  ancla_3k5          n= 5 media= 38.6 IC95=+-  3.4
+  musica_densa  codec_128k         n= 5 media= 75.2 IC95=+-  2.4
+  musica_densa  codec_64k          n= 5 media= 42.6 IC95=+-  3.0
+  musica_densa  referencia_oculta  n= 5 media= 96.0 IC95=+-  2.0
+  tono_ruido    ancla_3k5          n= 5 media= 36.2 IC95=+-  3.8
+  tono_ruido    codec_128k         n= 5 media= 96.0 IC95=+-  2.0
+  tono_ruido    codec_64k          n= 5 media= 58.4 IC95=+-  3.4
+  tono_ruido    referencia_oculta  n= 5 media= 56.0 IC95=+-  2.8
+  transitorios  ancla_3k5          n= 5 media= 41.6 IC95=+-  3.4
+  transitorios  codec_128k         n= 5 media= 71.6 IC95=+-  2.6
+  transitorios  codec_64k          n= 5 media= 88.0 IC95=+-  2.8
+  transitorios  referencia_oculta  n= 5 media= 72.8 IC95=+-  2.4
+
+Control de oyentes (referencia oculta debe quedar sobre 90):
+  O1: transitorios_E3.wav, tono_ruido_E2.wav
+  O2: transitorios_E3.wav, tono_ruido_E2.wav
+  O3: transitorios_E3.wav, tono_ruido_E2.wav
+  O4: transitorios_E3.wav, tono_ruido_E2.wav
+  O5: transitorios_E3.wav, tono_ruido_E2.wav

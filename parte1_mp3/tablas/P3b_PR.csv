@@ -1,0 +1,7 @@
+secuencia,error_max
+solo largos,2.60624855030755e-14
+larga-inicio-cortos-parada,2.0566881531181e-14
+transiciones 1-2-3-1-2-3,2.66175970153881e-14
+inicio seguido de parada (1>3),2.63955524104631e-14
+ILEGAL: largo-corto sin ventana de inicio,1.35079123296107
+ILEGAL: parada seguida de parada,1.31465188377939

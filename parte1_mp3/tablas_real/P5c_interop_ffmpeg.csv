@@ -1,0 +1,13 @@
+senal,kbps,bytes,ffmpeg_sin_errores,retardo_muestras,SNR_ffmpeg_dB
+musica_densa,128,48901,si,1057,26.3
+musica_densa,192,73351,si,1057,32.5
+musica_densa,64,24450,si,1057,15.4
+musica_densa,96,36675,si,1057,21.7
+tono_ruido,128,48901,si,1057,42.5
+tono_ruido,192,73351,si,1057,50.5
+tono_ruido,64,24450,si,1057,26.2
+tono_ruido,96,36675,si,1057,34.4
+transitorios,128,48901,si,1057,40.0
+transitorios,192,73351,si,1057,49.5
+transitorios,64,24450,si,1057,25.8
+transitorios,96,36675,si,1057,33.6
