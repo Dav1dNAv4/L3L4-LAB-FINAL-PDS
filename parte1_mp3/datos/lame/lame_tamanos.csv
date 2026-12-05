@@ -1,0 +1,13 @@
+senal,kbps,bytes
+tono_ruido,64,24286
+tono_ruido,96,36407
+tono_ruido,128,48528
+tono_ruido,192,72769
+musica_densa,64,32436
+musica_densa,96,48633
+musica_densa,128,64828
+musica_densa,192,97220
+transitorios,64,24286
+transitorios,96,36407
+transitorios,128,48528
+transitorios,192,72769
